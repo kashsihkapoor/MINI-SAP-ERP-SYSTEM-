@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customization Steps – {{ company }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="logo-area">
+      <span class="logo-icon">🏢</span>
+      <div>
+        <h1>{{ company }}</h1>
+        <p class="tagline">SAP Customization Roadmap</p>
+      </div>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/module/fi">FI</a>
+      <a href="/module/mm">MM</a>
+      <a href="/module/sd">SD</a>
+      <a href="/steps">Customization Steps</a>
+      <a href="/generate_report" class="btn-download">⬇ Download Report</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Customization Steps</h2>
+      <p>End-to-end SAP configuration roadmap for <strong>{{ company }}</strong> across FI, MM &amp; SD modules.</p>
+    </section>
+
+    {% for num, title, tasks in steps %}
+    <section class="step-section" id="phase{{ num }}">
+      <div class="step-header">
+        <span class="phase-badge">Phase {{ num }}</span>
+        <h3>{{ title }}</h3>
+      </div>
+      <ol class="task-list">
+        {% for task in tasks %}
+        <li>{{ task }}</li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endfor %}
+
+    <div style="text-align:center; margin:2rem 0;">
+      <a href="/" class="btn">← Back to Overview</a>
+      <a href="/generate_report" class="btn-download" style="display:inline-block;padding:0.6rem 1.4rem;border-radius:6px;">⬇ Download Full Report (.docx)</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 {{ company }} | SAP Blueprint Project Report</p>
+  </footer>
+</body>
+</html>

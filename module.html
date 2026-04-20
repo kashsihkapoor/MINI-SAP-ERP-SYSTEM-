@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ area }} – {{ company }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="logo-area">
+      <span class="logo-icon">🏢</span>
+      <div>
+        <h1>{{ company }}</h1>
+        <p class="tagline">{{ data.title }}</p>
+      </div>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/module/fi">FI</a>
+      <a href="/module/mm">MM</a>
+      <a href="/module/sd">SD</a>
+      <a href="/steps">Customization Steps</a>
+      <a href="/generate_report" class="btn-download">⬇ Download Report</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>{{ data.title }}</h2>
+      <p>Detailed sub-module configuration for <strong>{{ company }}</strong></p>
+    </section>
+
+    <section class="card-grid">
+      {% for m in data.modules %}
+      <div class="card module-card">
+        <div class="module-code">{{ m.code }}</div>
+        <h3>{{ m.name }}</h3>
+        <p>{{ m.desc }}</p>
+      </div>
+      {% endfor %}
+    </section>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="/" class="btn">← Back to Overview</a>
+      <a href="/steps" class="btn">View All Steps →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 {{ company }} | SAP Blueprint Project Report</p>
+  </footer>
+</body>
+</html>

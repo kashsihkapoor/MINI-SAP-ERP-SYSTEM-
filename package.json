@@ -1,0 +1,11 @@
+{
+  "name": "kashish-blueprint-report",
+  "version": "1.0.0",
+  "description": "DOCX report generator for Kashish Enterprises SAP Blueprint",
+  "scripts": {
+    "generate": "node generate_report.js reports/Kashish_Blueprint_Report.docx"
+  },
+  "dependencies": {
+    "docx": "^9.0.0"
+  }
+}

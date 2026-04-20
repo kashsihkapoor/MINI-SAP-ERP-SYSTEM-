@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ company }} – SAP Blueprint</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="logo-area">
+      <span class="logo-icon">🏢</span>
+      <div>
+        <h1>{{ company }}</h1>
+        <p class="tagline">SAP ERP Blueprint – FI, MM &amp; SD Functional Areas</p>
+      </div>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/module/fi">FI</a>
+      <a href="/module/mm">MM</a>
+      <a href="/module/sd">SD</a>
+      <a href="/steps">Customization Steps</a>
+      <a href="/generate_report" class="btn-download">⬇ Download Report</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Enterprise Blueprint Overview</h2>
+      <p>This portal defines the organisational structure and SAP customization roadmap for <strong>{{ company }}</strong> — a fictitious manufacturing &amp; trading conglomerate operating across India with headquarters in New Delhi.</p>
+    </section>
+
+    <!-- Company Profile Card -->
+    <section class="card-grid">
+      <div class="card full-width">
+        <h3>🏭 Company Profile</h3>
+        <table class="info-table">
+          <tr><th>Field</th><th>Value</th></tr>
+          <tr><td>Company Name</td><td>{{ company }}</td></tr>
+          <tr><td>Industry</td><td>Manufacturing &amp; Trading</td></tr>
+          <tr><td>Headquarters</td><td>New Delhi, India</td></tr>
+          <tr><td>ERP Platform</td><td>SAP S/4 HANA (Simulated)</td></tr>
+          <tr><td>Fiscal Year</td><td>April – March (Indian FY)</td></tr>
+          <tr><td>Currency</td><td>INR (₹)</td></tr>
+          <tr><td>Company Code</td><td>KEPL</td></tr>
+          <tr><td>Chart of Accounts</td><td>INT (International)</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- Functional Areas -->
+    <section class="section-title"><h2>Functional Areas</h2></section>
+    <section class="card-grid three-col">
+      {% for key, area in [('fi', org.fi), ('mm', org.mm), ('sd', org.sd)] %}
+      <div class="card area-card">
+        <h3>{{ area.title }}</h3>
+        <ul>
+          {% for m in area.modules %}
+          <li><span class="badge">{{ m.code }}</span> {{ m.name }}</li>
+          {% endfor %}
+        </ul>
+        <a href="/module/{{ key }}" class="btn">View Details →</a>
+      </div>
+      {% endfor %}
+    </section>
+
+    <!-- Steps Preview -->
+    <section class="section-title"><h2>Customization Phases</h2></section>
+    <section class="card-grid five-col">
+      {% for num, title, tasks in steps %}
+      <div class="card phase-card">
+        <div class="phase-num">Phase {{ num }}</div>
+        <h4>{{ title }}</h4>
+        <p>{{ tasks|length }} configuration steps</p>
+        <a href="/steps#phase{{ num }}" class="btn-sm">View →</a>
+      </div>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 {{ company }} | SAP Blueprint Project Report | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
